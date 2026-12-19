@@ -12,6 +12,10 @@ services:
       start_period: 90s
       timeout: 3s
       interval: 15s
+    deploy:
+      placement:
+        constraints:
+          - node.hostname == FLUFF-MGR-005
     volumes:
       - netbox-configuration:/etc/netbox/config:ro
       - netbox-media-files:/opt/netbox/netbox/media:rw
