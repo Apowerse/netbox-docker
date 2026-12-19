@@ -1,7 +1,6 @@
 services:
   netbox:
     image: netbox-unifi-sync:0.3.27
-    pull_policy: never
     build:
       context: .
       dockerfile: Dockerfile-Plugins
@@ -9,4 +8,3 @@ services:
       - "8000:8080"
   netbox-worker:
     image: netbox-unifi-sync:0.3.27
-    pull_policy: never
