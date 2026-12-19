@@ -116,3 +116,9 @@ LABEL netbox.original-tag="" \
       org.opencontainers.image.source="https://github.com/netbox-community/netbox-docker.git" \
       org.opencontainers.image.revision="" \
       org.opencontainers.image.version=""
+  ARG NETBOX_IMAGE=docker.io/netboxcommunity/netbox:v4.7-5.1.1
+  FROM ${NETBOX_IMAGE}
+  USER root
+  COPY local_requirements.txt /opt/netbox/local_requirements.txt
+  RUN /usr/local/bin/uv pip install --python /opt/netbox/venv/bin/python \
+       -r /opt/netbox/local_requirements.txt
