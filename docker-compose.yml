@@ -13,15 +13,14 @@ services:
       timeout: 3s
       interval: 15s
     volumes:
-      - ./configuration:/etc/netbox/config:z,ro
+      - netbox-configuration:/etc/netbox/config:ro
       - netbox-media-files:/opt/netbox/netbox/media:rw
       - netbox-reports-files:/opt/netbox/netbox/reports:rw
       - netbox-scripts-files:/opt/netbox/netbox/scripts:rw
   netbox-worker:
     <<: *netbox
     depends_on:
-      netbox:
-        condition: service_healthy
+      - netbox
     command:
       - /opt/netbox/venv/bin/python
       - /opt/netbox/netbox/manage.py
@@ -84,4 +83,6 @@ volumes:
   netbox-reports-files:
     driver: local
   netbox-scripts-files:
+    driver: local
+  netbox-configuration:
     driver: local
